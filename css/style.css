@@ -1,0 +1,750 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #101113;
+    --surface: #191b1e;
+    --surface-light: #222529;
+    --orange: #ff6b25;
+    --orange-light: #ff8b50;
+    --white: #f5f5f5;
+    --muted: #a4a7ad;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(16,17,19,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--orange);
+    display: inline;
+}
+
+.logo small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-menu a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.call-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #ff5100b6;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.call-button:hover {
+    background: #15803d;
+    transform: translateY(-3px);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--orange);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--orange-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: var(--border);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: white;
+    margin: 6px;
+}
+
+/* Hero */
+
+.hero {
+    padding: 90px 0 100px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 40%,
+        rgba(255,107,37,.10), transparent 35%);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: var(--orange);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.5;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+    display: block;
+}
+
+.hero-text > p,
+.section-heading p,
+.about-text > p,
+.contact-text > p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 50px;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stats strong {
+    color: var(--orange);
+    font-size: 22px;
+}
+
+.hero-stats span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 390px;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background:
+        linear-gradient(0deg, rgba(0,0,0,.7), transparent),
+        url('../assets/images/چگونه+یک+تعمیرگاه+خوب+خودرو+پیدا+کنیم+؟+-+2.jpg')
+        center/cover;
+    border: 1px solid var(--border);
+}
+
+.image-label {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    background: rgba(16,17,19,.85);
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.image-label .dot {
+    display: inline-block;
+    margin-left: 7px;
+}
+
+.floating-card {
+    position: absolute;
+    top: 25px;
+    left: -25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 15px 40px #0005;
+}
+
+.floating-icon {
+    color: var(--orange);
+    font-size: 25px;
+}
+
+.floating-card div {
+    display: flex;
+    flex-direction: column;
+}
+
+.floating-card strong {
+    font-size: 12px;
+}
+
+.floating-card small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* Sections */
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2,
+.about-text h2,
+.contact-text h2 {
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    margin: auto;
+}
+
+/* Services */
+
+.services {
+    background: #141619;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.service-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 20px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--orange);
+}
+
+.service-number {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    color: #ffffff25;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.service-icon {
+    color: var(--orange);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 12px;
+    min-height: 65px;
+}
+
+.service-card a {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* About */
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-visual {
+    position: relative;
+    min-height: 340px;
+    display: grid;
+    place-items: center;
+}
+
+.about-placeholder {
+    width: 85%;
+    height: 290px;
+    background-image: url(../assets/images/Mechanic\ at\ Work\ in\ AutoCare\ Garage_compressed.webp);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.about-placeholder small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.about-decoration {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: var(--orange);
+    opacity: .13;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+
+.about-text ul {
+    list-style: none;
+    margin: 22px 0;
+}
+
+.about-text li {
+    color: #d7d7d7;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+/* Projects */
+
+.projects {
+    background: #141619;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-image {
+    height: 210px;
+    background-position: center;
+    background-size: cover;
+}
+
+.project-one {
+    background-image: url('../assets/images/images.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.project-two {
+    background-image: url('../assets/images/1V8hClMDnqGcUg-3aee826e2d33413e8bf814971f441821.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.project-three {
+    background-image: url('../assets/images/تعمیرگاه_تخصصی_آزادی_در_تهران.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info span {
+    color: var(--orange);
+    font-size: 11px;
+}
+
+.project-info h3 {
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* Contact */
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+    margin-top: 25px;
+    gap: 5px;
+}
+
+.contact-detail strong {
+    font-size: 13px;
+    color: var(--orange);
+}
+
+.contact-detail span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contact-form h3 {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 15px 0 7px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    background: #111315;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--orange);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.form-message {
+    font-size: 12px;
+    margin-top: 12px;
+    color: var(--orange-light);
+}
+
+/* Footer */
+
+.footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    background: #0c0d0f;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer p,
+.footer-content > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .header-btn {
+        display: none;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content,
+    .about-content,
+    .contact-content {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        left: 0;
+        background: #17191c;
+        border-bottom: 1px solid var(--border);
+        padding: 20px 5%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-content,
+    .about-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+        margin-top: 20px;
+    }
+
+    .floating-card {
+        left: 5px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .hero-stats strong {
+        font-size: 18px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-visual {
+        min-height: 260px;
+    }
+
+    .about-placeholder {
+        height: 230px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* Final accessibility and interaction refinements */
+:focus-visible {
+    outline: 2px solid var(--orange-light);
+    outline-offset: 3px;
+}
+
+html {
+    scroll-padding-top: 95px;
+}
+
+.form-message[data-state="error"] {
+    color: #ff8a8a;
+}
+
+.form-message[data-state="success"] {
+    color: #75d69a;
+}
+
+.form-message[data-state="info"] {
+    color: var(--orange-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
