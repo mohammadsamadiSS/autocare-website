@@ -1,47 +1,82 @@
-AUTOCARE - Front-end template
-==============================
+# AUTOCARE | قالب وب‌سایت تعمیرگاه خودرو
 
-Project structure
------------------
+## ساختار پروژه
+
+```text
 index.html
 css/style.css
 js/script.js
 assets/images/
+```
 
+## ساختار منو و صفحات
 
-Navigation structure
---------------------
-The template intentionally uses a single-page layout. The navigation items
-(Home, Services, About, Projects, Contact) link to sections inside index.html.
-Separate HTML pages are not required for this business landing-page demo; keeping
-the key information on one page makes the visitor journey shorter and simpler.
+این قالب به‌صورت یک وب‌سایت تک‌صفحه‌ای (Single Page) طراحی شده است.
 
-Run locally
------------
-Open index.html in a modern browser. No build process or backend is required
-for the visual demo.
+گزینه‌های منو شامل بخش‌های زیر هستند:
 
-Before delivering to a real business
-------------------------------------
-1. Replace the demo phone number and address in index.html.
-2. Replace the remote/sample images with images approved by the business.
-3. Review all service descriptions and update them to match the actual shop.
-4. Open js/script.js and set BUSINESS_PHONE to the shop's phone number in
-   international format, digits only. For Iran, use 98 followed by the number
-   without its initial 0, for example: 98912XXXXXXX.
-5. Test the form on a real mobile phone. It opens the phone's SMS app with a
-   prepared message. The visitor must review and tap Send themselves.
-6. Remove or replace sample project images/text that do not represent the
-   business's actual work.
+- خانه
+- خدمات
+- درباره ما
+- پروژه‌ها
+- تماس با ما
 
-Technical scope
----------------
-This is a static front-end website. It does not include a database, admin panel,
-server-side form processing, appointment management, or automatic message
- delivery/storage. Those features require a backend or a third-party service.
+تمام گزینه‌های منو به بخش‌های مختلف همان فایل `index.html` هدایت می‌شوند. برای نسخه نمایشی این وب‌سایت نیازی به ساخت صفحات HTML جداگانه نیست؛ زیرا نمایش اطلاعات اصلی در یک صفحه، مسیر دسترسی کاربران به بخش‌های مختلف را ساده‌تر و سریع‌تر می‌کند.
 
-The contact form validates the visitor's input and opens the device's SMS
-composer with the business number and a prefilled message. The website cannot
-send the SMS silently; the visitor must confirm sending in their messaging app.
-SMS links are intended for devices with a configured SMS application. Desktop
-browsers may not have an SMS handler.
+## اجرای پروژه در سیستم شخصی
+
+برای مشاهده وب‌سایت کافی است فایل `index.html` را با یک مرورگر به‌روز باز کنید.
+
+این پروژه برای اجرای نسخه نمایشی خود به هیچ‌گونه فرآیند Build یا بک‌اند نیاز ندارد.
+
+## نکات مهم پیش از تحویل پروژه به یک کسب‌وکار واقعی
+
+۱. شماره تماس و آدرس نمونه موجود در فایل `index.html` را با اطلاعات واقعی کسب‌وکار جایگزین کنید.
+
+۲. تصاویر نمونه یا تصاویر بارگذاری‌شده از منابع خارجی را با تصاویری جایگزین کنید که کسب‌وکار موردنظر تأیید کرده است.
+
+۳. توضیحات خدمات را بررسی کرده و متناسب با خدمات واقعی تعمیرگاه تغییر دهید.
+
+۴. فایل `js/script.js` را باز کنید و مقدار متغیر `BUSINESS_PHONE` را با شماره تماس تعمیرگاه تنظیم کنید. شماره باید با فرمت بین‌المللی و فقط شامل ارقام وارد شود.
+
+برای شماره‌های ایران، عدد `98` را در ابتدای شماره قرار دهید و صفر ابتدایی شماره را حذف کنید.
+
+مثال:
+
+```javascript
+98912XXXXXXX
+```
+
+۵. فرم تماس را روی یک تلفن همراه واقعی آزمایش کنید. این فرم برنامه پیامک دستگاه را با یک پیام آماده و شماره تعمیرگاه باز می‌کند. کاربر باید پیام را بررسی کرده و شخصاً دکمه ارسال را انتخاب کند.
+
+۶. تصاویر و متن‌های نمونه بخش پروژه‌ها را حذف یا با نمونه‌کارهای واقعی کسب‌وکار جایگزین کنید.
+
+## محدوده فنی پروژه
+
+این وب‌سایت یک پروژه استاتیک و مبتنی بر فرانت‌اند است.
+
+موارد زیر در نسخه فعلی پروژه پیاده‌سازی نشده‌اند:
+
+- پایگاه داده
+- پنل مدیریت
+- پردازش اطلاعات فرم در سمت سرور
+- سیستم مدیریت و ثبت نوبت‌ها
+- ذخیره‌سازی یا ارسال خودکار پیام‌ها
+
+پیاده‌سازی این قابلیت‌ها به توسعه بک‌اند یا استفاده از سرویس‌های شخص ثالث نیاز دارد.
+
+### عملکرد فرم تماس
+
+فرم تماس اطلاعات واردشده توسط کاربر را اعتبارسنجی می‌کند و سپس برنامه پیامک دستگاه را با شماره کسب‌وکار و متن پیام از پیش آماده‌شده باز می‌کند.
+
+وب‌سایت امکان ارسال خودکار و بدون دخالت کاربر را ندارد؛ بنابراین کاربر باید ارسال پیامک را در برنامه پیام‌رسان خود تأیید کند.
+
+این قابلیت برای دستگاه‌هایی طراحی شده است که برنامه پیامک پیکربندی‌شده دارند. ممکن است مرورگرهای دسکتاپ از لینک‌های پیامکی پشتیبانی نکنند یا برنامه مناسبی برای بازکردن آن‌ها نداشته باشند.
+
+---
+
+**توسعه‌دهنده:** محمد صمدی
+
+**نوع پروژه:** قالب وب‌سایت معرفی خدمات تعمیرگاه خودرو
+
+**تکنولوژی‌ها:** HTML5، CSS3 و JavaScript
